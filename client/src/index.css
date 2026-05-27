@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-brand-darker text-slate-100 font-sans;
+  }
+}
+
+@layer utilities {
+  /* Dynamic Mesh Gradient Background */
+  .bg-mesh-gradient {
+    background-color: #020617;
+    background-image: 
+      radial-gradient(at 10% 20%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+      radial-gradient(at 90% 10%, rgba(168, 85, 247, 0.15) 0px, transparent 50%),
+      radial-gradient(at 50% 80%, rgba(16, 185, 129, 0.08) 0px, transparent 50%);
+  }
+
+  /* Glassmorphism Panel styles */
+  .glass-panel {
+    @apply bg-slate-900/60 backdrop-blur-md border border-slate-800/80 shadow-glass rounded-2xl;
+  }
+
+  .glass-card {
+    @apply bg-slate-900/40 backdrop-blur-sm border border-slate-800/50 rounded-xl transition-all duration-300 hover:border-slate-700/60;
+  }
+
+  /* Glow styles */
+  .glow-indigo {
+    text-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+  }
+
+  .glow-purple {
+    text-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+  }
+
+  .glow-accent {
+    text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+  }
+
+  /* 3D Tile effect */
+  .tile-3d {
+    @apply border-b-4 border-slate-700 active:border-b-0 active:translate-y-[4px] transition-all;
+  }
+
+  /* Hide default scrollbars */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+}
+
+/* Keyframe Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.4;
+    filter: drop-shadow(0 0 5px rgba(99, 102, 241, 0.2));
+  }
+  50% {
+    opacity: 0.8;
+    filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.6));
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s infinite ease-in-out;
+}
